@@ -1,0 +1,157 @@
+/* DS3 Foundations tokens — exported read-only from Figma file CYPtPhCwYLMyTVef8OeaAg on 2026-12-03.
+   Source collection: "Semantic" (single mode: Dark). Names mirror Figma: Group/Name → --group-name.
+   Full color ramps (Semantic "Color/*") and _Primitives2026 are not mirrored here yet. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* BG */
+  --bg-default: #1e1f2c;
+  --bg-surface: #30313d;          /* BG_Surface_TableRows_Pop up */
+  --bg-side-menu: #232430;
+  --bg-header: #232430;
+  --bg-stage: #ffffff0a;
+  --bg-stage-dark: #1e1f2c7a;
+  --bg-dropdown: #42434e;
+  --bg-filter-stage: #383945;
+  --bg-blanket: #1e1f2cbf;
+
+  /* Text */
+  --text-white: #ffffff;
+  --text-primary: #ededee;
+  --text-secondary: #c0c0c4;
+  --text-tertiary: #8c8a93;
+  --text-disabled: #ffffff3d;
+  --text-label: #c0c0c4;
+  --text-readonly: #ededee;
+  --text-link: #509aff;
+  --text-link-hover: #028bff;
+  --text-link-disabled: #509aff7a;
+  --text-brand: #006aff;
+  --text-success: #24a348;
+  --text-warning: #f99d2f;
+  --text-error: #ff4842;
+  --text-notice: #ffc107;
+  --text-button-light: #ffffff;
+  --text-button-dark: #1e1f2c;
+
+  /* Icon */
+  --icon-default: #c0c0c4;
+  --icon-active: #ededee;
+  --icon-strong: #ffffff;
+  --icon-selected: #ffffff;
+  --icon-tertiary: #8c8a93;
+  --icon-weak: #8c8a93;
+  --icon-disabled: #ffffff3d;
+  --icon-brand: #006aff;
+  --icon-notice: #ffc107;
+  --icon-help: #f937a0;
+  --icon-help-hover: #b5156c;
+
+  /* Table */
+  --table-default: #30313d;
+  --table-hover: #383945;
+  --table-selected: #006aff;
+  --table-expand-bg: #ffffff0a;
+
+  /* Buttons */
+  --btn-primary-default: #006aff;
+  --btn-primary-hover: #113e85;
+  --btn-primary-click: #243f6d;
+  --btn-primary-disabled: #243f6d7a;
+  --btn-secondary-default: #42434e;
+  --btn-secondary-hover: #c0c0c414;
+  --btn-secondary-click: #30313d;
+  --btn-secondary-disabled: #42434e;
+  --btn-secondary-txt: #ffffff;
+  --btn-outline-default: #509aff;
+  --btn-outline-hover: #113e85;
+  --btn-outline-click: #243f6d;
+  --btn-outline-disabled: #509aff7a;
+  --btn-ghost-default: #ededee;
+  --btn-ghost-hover: #c0c0c4;
+  --btn-ghost-click: #7d7e87;
+  --btn-ghost-disabled: #42434e;
+  --btn-success-default: #24a348;
+  --btn-success-hover: #298b44;
+  --btn-success-click: #00523d;
+  --btn-error-default: #ff4842;
+  --btn-error-hover: #f61b44;
+  --btn-error-click: #b72136;
+
+  /* Menus */
+  --menu-hover: #ffffff0a;
+  --menu-selected: #006aff;
+  --menu-disabled-primary: #243f6d7a;
+  --menu-disabled-secondary: #42434e;
+  --menu-highlight-icon: #ffffff3d;
+
+  /* Components */
+  --com-active: #006aff;
+  --com-hover: #ffffff0a;
+  --com-highlight: #006aff29;
+  --com-disabled: #42434e;
+  --com-outline: #7d7e87;
+  --com-error: #f99d2f;
+  --com-notice: #ffc107;
+  --com-dropdowns-bg: #383945;
+  --com-dividers: #ffffff1f;
+  --com-scroll: #ffffff3d;
+  --com-white-80: #ffffffcc;
+  --com-white-48: #ffffff7a;
+  --com-switch-on-active: #006aff;
+  --com-switch-on-active-highlight: #113e85;
+  --com-switch-on-disabled: #243f6d;
+  --com-switch-on-disabled-highlight: #243f6d7a;
+  --com-switch-off-active: #c0c0c4;
+  --com-switch-off-active-highlight: #42434e;
+  --com-switch-off-disabled: #383945;
+  --com-switch-off-disabled-highlight: #42434e;
+
+  /* Severity */
+  --severity-critical-fg: #f61b44; --severity-critical-bg: #f61b4429; --severity-critical-border: #f61b447a;
+  --severity-high-fg: #ff6b00;     --severity-high-bg: #ff6b0029;     --severity-high-border: #ff6b007a;
+  --severity-medium-fg: #f99d2f;   --severity-medium-bg: #f99d2f29;   --severity-medium-border: #f99d2f7a;
+  --severity-low-fg: #fad22f;      --severity-low-bg: #fad22f29;      --severity-low-border: #fad22f7a;
+  --severity-info-fg: #826af9;     --severity-info-bg: #826af929;     --severity-info-border: #826af97a;
+  --severity-close-fg: #24a348;    --severity-close-bg: #24a34829;    --severity-close-border: #24a3487a;
+
+  /* Status */
+  --status-success-bold: #17ea8f; --status-success-main: #24a348; --status-success-highlight: #24a34829;
+  --status-error-bold: #ff4842;   --status-error-main: #ff4842;   --status-error-highlight: #b7213629;
+  --status-warning-bold: #f99d2f; --status-warning-main: #f99d2f; --status-warning-highlight: #f99d2f29;
+  --status-alert-bold: #fad22f;   --status-alert-main: #fad22f;   --status-alert-highlight: #fad22f29;
+  --status-info-bold: #826af9;    --status-info: #826af9;         --status-info-highlight: #826af929;
+  --status-in-process: #006aff;   --status-in-process-highlight: #006aff29;
+  --status-new-bold: #ef71ea;     --status-pink-bg: #ef71ea59;
+  --status-natural-bold: #c0c0c4; --status-ignore: #8c8a93;
+  --status-default-main: #30313d; --status-light-bold: #ededee; --status-light-default: #42434e; --status-light-bg: #ffffff24;
+
+  /* Data visualization */
+  --dataviz-1: #6c33c2; --dataviz-2: #169571; --dataviz-3: #d2bf41; --dataviz-4: #5580ff; --dataviz-5: #d49021;
+  --dataviz-6: #ae44c8; --dataviz-7: #6ae3f8; --dataviz-8: #ff5e5f; --dataviz-9: #ff8e58; --dataviz-10: #bcff55;
+
+  /* Effects */
+  --shadow-dropdown: 0 8px 16px 0 #0000003d;
+  --shadow-image: 0 4px 20px 0 #00000026;
+  --blur-bg: blur(8px);
+
+  /* Typography — font: Inter */
+  --font-family: 'Inter', sans-serif;
+}
+
+/* Text styles (only ✅ styles exist in Foundations) */
+.t-h5          { font: 400 28px/36px var(--font-family); }
+.t-h6          { font: 400 20px/28px var(--font-family); }
+.t-subtitle1   { font: 600 16px/24px var(--font-family); }
+.t-subtitle2   { font: 600 14px/18px var(--font-family); }
+.t-body1       { font: 400 16px/24px var(--font-family); }
+.t-body2       { font: 400 14px/20px var(--font-family); }
+.t-novalue1    { font: italic 400 14px/20px var(--font-family); }
+.t-novalue2    { font: italic 400 12px/14px var(--font-family); }
+.t-body-compat01 { font: 400 16px/22px var(--font-family); }
+.t-body-compat02 { font: 400 14px/18px var(--font-family); }
+.t-caption01   { font: 400 14px/18px var(--font-family); }
+.t-caption02   { font: 400 12px/14px var(--font-family); }
+.t-caption-small { font: 400 10px/14px var(--font-family); }
+.t-capital-title { font: 600 10px/18px var(--font-family); letter-spacing: 0.04em; text-transform: uppercase; }
+.t-helper      { font: 400 10px/12px var(--font-family); }

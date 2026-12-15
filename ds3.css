@@ -1,0 +1,10 @@
+/* DS3 prototype kit entry point. Link only this file.
+   Order matters: tokens, then base components, then the Figma-checked components,
+   so later files win over base rules like .btn { background: none }. */
+@import url('tokens/tokens.css');
+@import url('ds3-base.css');
+@import url('components/form.css');
+@import url('components/table-bulk.css');
+@import url('components/modal.css');
+@import url('components/toast.css');
+@import url('components/wizard.css');

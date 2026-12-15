@@ -1,0 +1,43 @@
+/* DS3 Wizard [in modal] — DS3 Components (dkJNXcs1wfrZzZ3xi1bY1Z), page 27196:37310.
+   Wizard [in modal] CS 27554:11935: 1st 27554:11936, middle 27554:11940, last 27554:11938.
+   .Wizard single Step CS 27262:699 (current 27262:700, done 27262:706, next 27262:712). Basic Wizard 27296:1159.
+   Golden behavior (references/golden/policy-wizard/notes.md) wins over the library frames:
+   footer = Back (Secondary) left, Next / "Create <entity>" (Primary) right, × is the only exit, no "Create as draft".
+   Builds on modal.css (.modal-xl.no-gap). Values read from Figma (read-only) on 2026-12-09. */
+
+/* NEEDS TOKEN: step-current #028bff (Figma step fill; same hex as --text-link-hover) */
+/* NEEDS TOKEN: step-next rgba(255,255,255,.078) (two stacked #ffffff0a fills) */
+/* Note: the step circle is 48px in Figma (inventory said 32px). */
+
+/* Slot area of the XL modal: 32px top padding, 40px sides; wizard body is inset 10px (Figma slot padding) */
+.wizard-slot { height: 632px; padding: 42px 50px 0; flex-shrink: 0; }
+.wizard { display: flex; gap: 40px; height: 568px; width: 950px; }  /* Figma's 960px Basic Wizard overflows its slot by 10px and is clipped at x=1200; the content column flexes to 574 instead */
+
+/* ---------- Vertical stepper ---------- */
+.stepper { width: 336px; display: flex; flex-direction: column; flex-shrink: 0; }
+.step { height: 71px; display: flex; gap: 16px; align-items: center; }
+.step-rail { width: 48px; align-self: stretch; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.step-rail::before, .step-rail::after { content: ''; width: 1px; background: var(--com-dividers); }
+.step-rail::before { height: 12px; }
+.step-rail::after { flex: 1; }
+.step:first-child .step-rail::before, .step:last-child .step-rail::after { background: transparent; }
+.step-dot { width: 48px; height: 48px; border-radius: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font: 600 14px/18px var(--font-family); } /* .t-subtitle2 */
+.step-dot img { width: 24px; height: 24px; display: block; }
+.step-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.step-title { font: 600 16px/24px var(--font-family); }   /* .t-subtitle1 */
+.step-desc  { font: 400 14px/20px var(--font-family); }   /* .t-body2 */
+
+.step.is-current .step-dot { background: #028bff; color: var(--text-white); }
+.step.is-current .step-content { color: var(--text-white); }
+.step.is-done .step-dot { background: var(--status-success-main); }
+.step.is-done .step-content { color: var(--text-tertiary); }
+.step.is-next .step-dot { background: rgba(255, 255, 255, 0.078); color: var(--text-secondary); }
+.step.is-next .step-content { color: var(--text-secondary); }
+.step.is-done { cursor: pointer; }                       /* Back to completed steps only */
+
+/* ---------- Step content column ---------- */
+.wizard-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 48px; }
+.wizard-head { display: flex; flex-direction: column; gap: 8px; }
+.wizard-head-title { font: 400 28px/36px var(--font-family); color: var(--text-primary); }    /* .t-h5 */
+.wizard-head-desc  { font: 400 16px/22px var(--font-family); color: var(--text-secondary); }  /* .t-body-compat01 */
+.wizard-form { flex: 1; min-height: 0; }

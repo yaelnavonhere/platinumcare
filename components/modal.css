@@ -1,0 +1,72 @@
+/* DS3 Modal + Confirmation Modal — DS3 Components (dkJNXcs1wfrZzZ3xi1bY1Z), page 23093:23724.
+   Modal CS 22048:13833: XL 22048:19271, L 24215:51054, M 24215:51109, S 24215:51161.
+   Modal Title 29584:16675. Confirmation Modal CS 30579:134388: Danger 23095:90315, Info 30579:134389.
+   Values read from the Figma nodes (read-only) on 2026-12-09. Requires ../ds3.css (tokens + .btn). */
+
+/* Local fallbacks for values with no Foundations token yet */
+/* NEEDS TOKEN: btn-secondary-figma #3a3b46 (02secondary/500; Buttons/Secondary renders #3a3b46, token --btn-secondary-default is #42434e) */
+/* NEEDS TOKEN: shadow-modal 0 24px 48px #00000033 */
+/* NEEDS TOKEN: text style 18/28 600 (confirm title) and 14/22 400 (confirm body) are not ✅ Foundations styles */
+
+/* ---------- Blanket (overlay) ---------- */
+.blanket { position: fixed; inset: 0; background: var(--bg-blanket); display: flex; align-items: center; justify-content: center; z-index: 100; }
+
+/* ---------- Modal box ---------- */
+.modal { background: var(--bg-surface); border-radius: 12px; box-shadow: 0 24px 48px #00000033; display: flex; flex-direction: column; gap: 32px; overflow: hidden; position: relative; color: var(--text-primary); }
+.modal-xl { width: 1040px; height: 776px; }
+.modal-l  { width: 668px;  height: 680px; }
+.modal-m  { width: 520px;  max-height: 584px; height: 584px; }
+.modal-s  { width: 344px;  height: 392px; }
+.modal.no-gap { gap: 0; }                      /* wizard-in-modal: title / slot / footer touch */
+
+/* Title bar: 72px, 24px side padding, divider at the bottom */
+.modal-title { height: 72px; padding: 0 24px; display: flex; flex-direction: column; flex-shrink: 0; }
+.modal-title-row { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.modal-title-text { font: 400 20px/28px var(--font-family); color: var(--text-primary); display: flex; align-items: center; gap: 8px; } /* .t-h6 */
+.modal-divider { height: 1px; background: var(--com-dividers); flex-shrink: 0; }
+
+/* Close × (24px icon, no padding) */
+.modal-close { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; flex-shrink: 0; display: block; }
+.modal-close img { width: 24px; height: 24px; display: block; }
+
+/* Body slot: 40px side padding, scrolls inside the modal */
+.modal-body { flex: 1; min-height: 0; padding: 0 40px; display: flex; flex-direction: column; gap: 24px; overflow: hidden; }
+
+/* Footer: 72px, divider on top, 16px gap, buttons 40px */
+.modal-footer { height: 72px; padding: 0 24px; display: flex; flex-direction: column; gap: 16px; flex-shrink: 0; }
+.modal-actions { height: 40px; display: flex; align-items: center; gap: 16px; }
+.modal-actions-left { display: flex; align-items: center; gap: 16px; }
+.modal-actions-right { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+
+/* Vertical scroll indicator on the modal's right edge (Figma "Scroll": 17px wide, thumb 6x64) */
+.modal-scroll { position: absolute; right: -1px; width: 17px; padding: 24px 4px; }
+.modal-scroll i { display: block; width: 6px; height: 64px; border-radius: 12px; background: var(--com-scroll); opacity: 0.48; }
+
+/* Placeholder slot (Figma "modal slot" pink dashed) — specimen only */
+.slot-placeholder { background: var(--severity-critical-bg); border: 3px dashed var(--icon-help); display: flex; align-items: center; justify-content: center; font: 700 18px/28px var(--font-family); color: var(--icon-help); }
+
+/* ---------- Buttons used in modals (40px) ---------- */
+.modal .btn { height: 40px; }
+.modal .btn-secondary { background: #3a3b46; }               /* see NEEDS TOKEN above */
+.modal .btn-secondary:disabled, .modal .btn-secondary.is-disabled { color: var(--text-disabled); cursor: default; }
+.modal .btn-primary:disabled, .modal .btn-primary.is-disabled { background: var(--btn-primary-disabled); color: var(--text-disabled); cursor: default; }
+.modal .btn-ghost img { width: 16px; height: 16px; display: block; }
+.btn-danger { background: var(--btn-error-default); color: var(--text-button-light); padding: 6px 16px; }
+.btn-danger:hover { background: var(--btn-error-hover); }
+.btn-danger:active { background: var(--btn-error-click); }
+
+/* ---------- Confirmation modal (Danger / Info) ----------
+   Hugs content, min 344×216. Padding 16/24/24, close row 24, then content (gap 32):
+   icon 24 + title + body (gap 8), then actions right-aligned (gap 8). */
+.modal-confirm { width: 344px; /* library min; golden confirmations use 520: add .modal-confirm-520 */
+   min-height: 216px; padding: 16px 24px 24px; gap: 10px; }
+.modal-confirm-top { height: 24px; display: flex; justify-content: flex-end; }
+.modal-confirm-content { display: flex; flex-direction: column; gap: 32px; }
+.modal-confirm-text { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.modal-confirm-text > img { width: 24px; height: 24px; display: block; }
+.modal-confirm-title { font: 600 18px/28px var(--font-family); color: var(--text-primary); }
+.modal-confirm-body { font: 400 14px/22px var(--font-family); color: var(--text-primary); }
+.modal-confirm-actions { height: 40px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+
+/* Golden confirmations (Managed EDR, policies) are 520px wide */
+.modal-confirm.modal-confirm-520 { width: 520px; }

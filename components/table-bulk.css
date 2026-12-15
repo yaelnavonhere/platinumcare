@@ -1,0 +1,48 @@
+/* DS3 table: actions bar (idle / bulk), selectable checkbox column, checked row.
+   Source: DS3 Patterns (4VvawsaOYmjMP1a58Y6eG0), read-only:
+     Table actions bar set 27457:29082 — Style=Idle 25212:150268, Style=bulk actions 27509:7477
+     Label Checkbox set 28926:113102 (Idle 28926:113103, Click 28926:113105, None 28926:113154)
+     First Cell set 22407:17762 (Idle / Hover / Selected / Disabled / Checked × With CheckBox)
+   Needs ../ds3.css and form.css (.cb checkbox, .ico icons). Extends ds3.css .trow/.td; does not redefine them. */
+
+/* ---------- Table actions bar (h40, full width) ---------- */
+.table-bar { display: flex; align-items: flex-start; gap: 16px; height: 40px; width: 100%; }
+.table-bar .actions { flex: 1; display: flex; justify-content: flex-end; gap: 8px; min-width: 0; }
+.table-bar .btn-ghost .ico { color: var(--btn-ghost-default); }     /* "Customize columns" + chevron */
+.table-bar .btn-primary .ico { color: var(--text-button-light); }
+/* Bulk mode: replaces the idle bar when >= 1 row is checked (slides vertically in the doc) */
+.table-bar.bulk { align-items: center; padding-left: 8px; }
+.bulk-count { font: 600 14px/18px var(--font-family); color: var(--text-white); white-space: nowrap; }   /* Subtitle2 */
+
+/* Toolbar secondary buttons. Patterns file resolves buttons/btn_secondary_default to #3a3b46,
+   tokens.css has --btn-secondary-default #42434e. */
+.btn-tbar { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 6px 16px; flex-shrink: 0;
+  border: 0; border-radius: 4px; background: #3a3b46; /* NEEDS TOKEN: btn_secondary_default (Patterns) #3a3b46 */
+  font: 400 14px/20px var(--font-family); color: var(--text-white); white-space: nowrap; cursor: pointer; }
+.btn-tbar .ico { color: var(--icon-strong); }
+.btn-tbar.icon { width: 40px; padding: 12px; }
+.btn-tbar.danger, .btn-tbar.danger .ico { color: var(--text-error); }   /* Danger Buttons: red text + icon on secondary bg */
+.btn-tbar:hover { background: #42434e; }   /* NEEDS TOKEN: toolbar secondary hover — not in the read nodes, guessed */
+
+/* ---------- Checkbox column ---------- */
+/* Header (Label Checkbox): 44x44, pl16 pr12, 1px bottom border com_outline */
+.th-check { width: 44px; height: 44px; display: flex; align-items: center; padding: 0 12px 0 16px; border-bottom: 1px solid var(--com-outline); flex-shrink: 0; }
+.th-check .cb { margin-top: 1px; }   /* box at y14 above the 1px border */
+.th-check.none { width: 8px; padding: 0; }   /* last-column spacer */
+
+/* First Cell: 44x56, pl16 pr12, rounded-left 4 */
+.td-check { width: 44px; height: 56px; display: flex; align-items: center; padding: 4px 12px 4px 16px; flex-shrink: 0;
+  background: var(--table-default); border-radius: 4px 0 0 4px; }
+.td-check.none { width: 8px; padding: 0; }   /* row without checkbox keeps the left rounding */
+.td-check.is-hover { background: var(--table-hover); }
+.td-check.is-selected { background: var(--table-hover);
+  box-shadow: inset 2px 0 0 var(--table-selected), inset 0 2px 0 var(--table-selected), inset 0 -2px 0 var(--table-selected); }
+.td-check.is-disabled { background: linear-gradient(var(--bg-stage-dark), var(--bg-stage-dark)), var(--table-default); }
+/* .is-checked = idle background + checked box (no row highlight in DS3) */
+
+/* Inside a ds3.css .trow the row paints the background and the selected outline */
+.trow .td-check { background: transparent; box-shadow: none; }
+.trow:hover .td-check .cb:not(.is-disabled)::before { background: transparent; }
+.trow.checked { /* checked row: same as idle; only the checkbox changes */ }
+.trow.disabled { background: linear-gradient(var(--bg-stage-dark), var(--bg-stage-dark)), var(--table-default); }
+.trow.disabled .td { color: var(--text-tertiary); }
